@@ -2,7 +2,7 @@
 
 An agent skill for [Claude Code](https://code.claude.com) and [OpenAI Codex](https://developers.openai.com/codex). Turn "done, fixed, tested" into evidence a second agent judges.
 
-**What you get.** One real run of nk-evidence-audit 0.1.4, copied from the terminal on 2026-09-30:
+**What you get** (a real run): the command's raw output is saved as a bundle, `verify` confirms the bundle is intact, and a folder with nothing in it fails instead of passing.
 
 ```text
 $ python3 scripts/evidence.py run --dir demo --label unit --claim "the check passes" -- python3 -c "print('3 passed')"
@@ -17,26 +17,20 @@ $ python3 scripts/evidence.py verify --dir no-such-folder
 
 ![nk-evidence-audit](https://raw.githubusercontent.com/NickkkLian/nickkk-skills/main/gallery/social/nk-evidence-audit.png)
 
-Part of [nickkk-skills](https://github.com/NickkkLian/nickkk-skills) — skills that stop an AI coding agent's
-"done, tested, safe" from being taken on faith.
+Part of [nickkk-skills](https://github.com/NickkkLian/nickkk-skills): 14 agent skills that work with numbers, check an agent's work, guard a repository, and write and present.
 
 ## Try it
 
-Nothing is installed and nothing under `~/.claude` changes: clone, run the self-test, run the example.
+Clone and run the example:
 
 ```bash
 git clone https://github.com/NickkkLian/nk-evidence-audit && cd nk-evidence-audit
-python3 scripts/evidence.py --selftest
 python3 scripts/evidence.py run --dir demo --label unit --claim "the check passes" -- python3 -c "print('3 passed')"
 python3 scripts/evidence.py verify --dir demo
 python3 scripts/evidence.py verify --dir no-such-folder
 ```
 
-The self-test prints:
-
-```text
-evidence.py selftest · 14/14 passed
-```
+None of this installs anything or changes `~/.claude`.
 
 The last command prints the block at the top of this page; its last line is the one below, and its exit code is 1 (non-zero on purpose: it found something).
 
@@ -147,8 +141,16 @@ Route 4 was checked for this repository: cloned from GitHub into a temporary hom
 python3 scripts/evidence.py --selftest
 ```
 
+The self-test prints:
+
+```text
+evidence.py selftest · 14/14 passed
+```
+
+The run at the top of this page is nk-evidence-audit 0.1.4, copied from the terminal on 2026-09-30.
+
 Standard library only, Python 3.9+. On 2026-09-30 every self-test above passed, and
-`breakcheck.py` from [nk-breakable-selftest](https://github.com/NickkkLian/nk-breakable-selftest) broke each script on purpose in a sandbox copy:
+a break-check script broke each script on purpose in a sandbox copy:
 
 - `evidence.py`: 6 lines broken one at a time; each turned the self-test red without a traceback.
 
