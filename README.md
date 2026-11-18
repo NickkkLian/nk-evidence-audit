@@ -32,11 +32,7 @@ python3 scripts/evidence.py verify --dir no-such-folder
 
 None of this installs anything or changes `~/.claude`.
 
-The last command prints the block at the top of this page; its last line is the one below, and its exit code is 1 (non-zero on purpose: it found something).
-
-```text
-✘ no such evidence folder: no-such-folder (nothing was verified)
-```
+These commands print the block at the top of this page. The last one exits 1 on purpose: a folder with no bundles fails instead of passing.
 
 ![nk-evidence-audit demo: before and after](https://raw.githubusercontent.com/NickkkLian/nickkk-skills/main/gallery/nk-evidence-audit.gif)
 
@@ -99,7 +95,7 @@ Without opening a session, the same two steps work from a shell: `claude plugin 
 
 <img src="https://raw.githubusercontent.com/NickkkLian/nickkk-skills/main/gallery/panel-route/panel-route.gif" alt="Adding the marketplace and installing a skill in the desktop app" width="640">
 
-<sub>Recorded on 2026-09-16, when the marketplace listed ten skills, all at version 0.1.0; it lists more now. The repository list in this recording shows the recorder's own repositories because a GitHub account is connected; yours will show yours. Type the full name as in step 4.</sub>
+<sub>Recorded on 2026-09-16; the marketplace lists more skills now. The repository list shows the recorder's own repositories because a GitHub account is connected; yours will show yours. Type the full name as in step 4.</sub>
 
 1. In the chat box, type `/plugin marketplace` and press Enter (or open **Settings → Customize → Plugins**). The **Plugins** panel opens.
    <br><img src="https://raw.githubusercontent.com/NickkkLian/nickkk-skills/main/gallery/panel-route/step1-type-plugin-marketplace.png" alt="/plugin marketplace typed in the chat box" width="480">
@@ -155,7 +151,7 @@ a break-check script broke each script on purpose in a sandbox copy:
 - `evidence.py`: 6 lines broken one at a time; each turned the self-test red without a traceback.
 
 The unmutated control stayed green every time. Only lines that record a finding, raise, or return a failing exit code
-were broken (the tool's pattern, or the hand-written list); a line number refers to the script as shipped in this version.
+were broken.
 This shows those lines are covered. It does not show that nothing else can fail.
 
 ## Limits
