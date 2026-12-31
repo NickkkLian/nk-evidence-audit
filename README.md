@@ -19,7 +19,7 @@ $ python3 scripts/evidence.py verify --dir no-such-folder
 
 ![nk-evidence-audit](https://raw.githubusercontent.com/NickkkLian/nickkk-skills/main/gallery/social/nk-evidence-audit.png)
 
-Part of [nickkk-skills](https://github.com/NickkkLian/nickkk-skills): 14 agent skills that work with numbers, check an agent's work, guard a repository, and write and present.
+Archived in December 2026 and no longer among the 8 agent skills of [nickkk-skills](https://github.com/NickkkLian/nickkk-skills), which work with numbers, check an agent's work, guard a repository, and write and present.
 
 ## Try it
 
