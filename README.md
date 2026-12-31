@@ -1,5 +1,7 @@
 # nk-evidence-audit
 
+> Archived in December 2026. In a small test, three runs with the skill and three without, Claude did this task as well without it. It still works, but gets no more updates.
+
 An agent skill for [Claude Code](https://code.claude.com) and [OpenAI Codex](https://developers.openai.com/codex). Turn "done, fixed, tested" into evidence a second agent judges.
 
 **What you get** (a real run): the command's raw output is saved as a bundle, `verify` confirms the bundle is intact, and a folder with nothing in it fails instead of passing.
